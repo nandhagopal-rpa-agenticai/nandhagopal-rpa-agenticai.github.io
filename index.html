@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nandhagopal Perumal — RPA Technical Architect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0b1a35; --navy2: #112147; --blue: #1a56db; --accent: #38bdf8;
+      --gold: #f0b429; --white: #f8fafc; --muted: #94a3b8; --card: #152040;
+      --border: #1e3a6e; --text: #cbd5e1;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.35;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,26,53,0.9); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; height: 60px;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--white); letter-spacing: -0.02em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 5rem 2rem 4rem; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #1a56db22 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 80% 20%, #38bdf812 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px; opacity: 0.15;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3);
+      color: var(--accent); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 1.5rem; animation: fadeDown 0.6s ease both;
+    }
+    .badge::before { content: '●'; font-size: 0.5rem; color: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 800; color: var(--white); line-height: 1.05; letter-spacing: -0.02em; animation: fadeUp 0.7s 0.1s ease both; }
+    .hero-name span { color: var(--accent); }
+    .hero-title { font-size: clamp(1rem, 2.5vw, 1.3rem); font-weight: 300; color: var(--muted); margin-top: 0.8rem; letter-spacing: 0.04em; animation: fadeUp 0.7s 0.2s ease both; }
+    .hero-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; animation: fadeUp 0.7s 0.3s ease both; }
+    .hero-contact a, .hero-contact span { display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .hero-contact a:hover { color: var(--accent); }
+    .stats-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; margin-top: 3rem; width: 100%; max-width: 750px; animation: fadeUp 0.7s 0.4s ease both; }
+    .stat { flex: 1; min-width: 130px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 1.2rem 1rem; text-align: center; transition: background 0.2s; }
+    .stat:first-child { border-radius: 12px 0 0 12px; }
+    .stat:last-child  { border-radius: 0 12px 12px 0; }
+    .stat:hover { background: rgba(56,189,248,0.07); }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); display: block; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .tools-banner { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; animation: fadeUp 0.7s 0.5s ease both; max-width: 860px; }
+    .tool-chip { background: rgba(26,86,219,0.15); border: 1px solid rgba(26,86,219,0.35); color: var(--accent); font-size: 0.75rem; font-weight: 500; padding: 4px 12px; border-radius: 100px; letter-spacing: 0.04em; transition: all 0.2s; }
+    .tool-chip:hover { background: rgba(26,86,219,0.35); transform: translateY(-1px); }
+    .scroll-cta { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 0.75rem; animation: fadeUp 1s 0.8s ease both; }
+    .scroll-arrow { animation: bounce 1.5s infinite; font-size: 1.2rem; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+    main { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; position: relative; z-index: 1; }
+    .section { margin-bottom: 5rem; }
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .section-label { font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: var(--white); }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.3s, transform 0.3s; }
+    .card:hover { border-color: rgba(56,189,248,0.3); transform: translateY(-2px); }
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.3s; }
+    .exp-card:hover { border-color: rgba(56,189,248,0.3); }
+    .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem; padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, rgba(26,86,219,0.08), transparent); }
+    .exp-role { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .exp-company { font-size: 0.88rem; color: var(--accent); font-weight: 500; margin-top: 2px; }
+    .exp-location { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .exp-date { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); color: var(--accent); font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 100px; white-space: nowrap; align-self: flex-start; }
+    .exp-body { padding: 1.25rem 1.5rem; }
+    .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-body li { position: relative; padding-left: 1.2rem; font-size: 0.88rem; color: var(--text); line-height: 1.6; }
+    .exp-body li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.15rem; }
+    .poc-tag { display: inline-block; background: rgba(240,180,41,0.15); border: 1px solid rgba(240,180,41,0.4); color: var(--gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; padding: 1px 7px; border-radius: 4px; margin-right: 6px; vertical-align: middle; text-transform: uppercase; }
+    .skills-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .skill-row { display: grid; grid-template-columns: 200px 1fr; align-items: start; gap: 1rem; padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; transition: border-color 0.3s; }
+    .skill-row:hover { border-color: rgba(56,189,248,0.25); }
+    .skill-category { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; padding-top: 2px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text); font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .projects-table { width: 100%; border-collapse: collapse; }
+    .projects-table th { font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); padding: 0.75rem 1rem; text-align: left; background: rgba(26,86,219,0.2); border-bottom: 1px solid var(--border); }
+    .projects-table td { font-size: 0.82rem; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(30,58,110,0.5); color: var(--text); vertical-align: top; transition: background 0.2s; }
+    .projects-table tr:hover td { background: rgba(56,189,248,0.04); }
+    .projects-table tr:last-child td { border-bottom: none; }
+    .client-name { font-weight: 600; color: var(--white); }
+    .personal-tag { display: inline-block; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3); color: var(--accent); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.07em; padding: 1px 7px; border-radius: 4px; margin-left: 4px; vertical-align: middle; text-transform: uppercase; }
+    .cert-group { margin-bottom: 2rem; }
+    .cert-group-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+    .cert-group-title::before { content: '◆'; font-size: 0.6rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
+    .cert-item { display: flex; align-items: flex-start; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.83rem; color: var(--text); transition: border-color 0.2s, background 0.2s; }
+    .cert-item:hover { border-color: rgba(240,180,41,0.3); background: rgba(240,180,41,0.04); }
+    .cert-icon { color: var(--gold); font-size: 0.7rem; margin-top: 0.25rem; flex-shrink: 0; }
+    .resp-group { margin-bottom: 2rem; }
+    .resp-group-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; border-left: 3px solid var(--accent); padding-left: 12px; }
+    .resp-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .resp-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--text); line-height: 1.6; padding: 0.5rem 0.75rem; background: rgba(255,255,255,0.02); border-radius: 6px; border-left: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
+    .resp-item:hover { border-left-color: var(--accent); background: rgba(56,189,248,0.04); }
+    .resp-num { color: var(--accent); font-weight: 700; font-size: 0.75rem; flex-shrink: 0; min-width: 24px; }
+    .edu-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; transition: border-color 0.3s; }
+    .edu-card:hover { border-color: rgba(56,189,248,0.3); }
+    .edu-left { flex: 1; min-width: 200px; }
+    .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); }
+    .edu-school { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-style: italic; }
+    .edu-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .edu-year { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .edu-score { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); color: var(--accent); font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 100px; }
+    .domain-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .domain-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); font-size: 0.85rem; padding: 8px 18px; border-radius: 8px; transition: all 0.2s; }
+    .domain-chip:hover { background: rgba(26,86,219,0.15); border-color: var(--blue); color: var(--white); }
+    footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; position: relative; z-index: 1; }
+    footer a { color: var(--accent); text-decoration: none; }
+    @keyframes fadeUp   { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .skill-row { grid-template-columns: 1fr; }
+      .projects-table thead { display: none; }
+      .projects-table td { display: block; padding: 0.4rem 0.75rem; }
+      .projects-table td::before { content: attr(data-label) ': '; font-weight: 700; color: var(--accent); font-size: 0.72rem; display: block; text-transform: uppercase; letter-spacing: 0.08em; }
+      .projects-table tr { display: block; border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nandha<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="badge">Available for Senior / Architect Roles</div>
+  <h1 class="hero-name">Nandhagopal<br/><span>Perumal</span></h1>
+  <p class="hero-title">RPA Technical Architect &nbsp;·&nbsp; Intelligent Automation Leader &nbsp;·&nbsp; Agentic AI</p>
+  <div class="hero-contact">
+    <span>📍 Tamilnadu, India</span>
+    <a href="tel:+919042702455">📞 +91 9042702455</a>
+    <a href="mailto:NandhaRPA@gmail.com">✉️ NandhaRPA@gmail.com</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Years IT Exp</span></div>
+    <div class="stat"><span class="stat-num">24+</span><span class="stat-label">Projects Delivered</span></div>
+    <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Global Clients</span></div>
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">FTEs Removed</span></div>
+    <div class="stat"><span class="stat-num">1000+</span><span class="stat-label">Hrs Saved / yr</span></div>
+  </div>
+  <div class="tools-banner">
+    <span class="tool-chip">AA V11 / A360</span>
+    <span class="tool-chip">UiPath</span>
+    <span class="tool-chip">Power Automate</span>
+    <span class="tool-chip">Agentic AI</span>
+    <span class="tool-chip">Prompt Engineering</span>
+    <span class="tool-chip">N8N</span>
+    <span class="tool-chip">Flowise</span>
+    <span class="tool-chip">OpenAI / Azure AI</span>
+    <span class="tool-chip">Hyper Science</span>
+    <span class="tool-chip">ABBYY Vantage</span>
+    <span class="tool-chip">Python</span>
+    <span class="tool-chip">Gen AI L1/L2/L3</span>
+  </div>
+  <div class="scroll-cta"><span>Scroll to explore</span><div class="scroll-arrow">↓</div></div>
+</section>
+
+<main>
+
+  <!-- 01 SUMMARY -->
+  <section class="section reveal" id="summary">
+    <div class="section-header"><span class="section-label">01</span><h2 class="section-title">Professional Summary</h2><div class="section-line"></div></div>
+    <div class="card">
+      <p style="font-size:0.95rem;line-height:1.8;color:var(--text)">
+        Results-driven <strong style="color:var(--white)">RPA Technical Architect</strong> with 10+ years of IT experience, including 9+ years of specialized expertise in Robotic Process Automation. Proven track record of designing and delivering end-to-end automation solutions across <strong style="color:var(--accent)">Automation Anywhere (V11/A360), UiPath, Power Automate, and Agentic AI platforms</strong>. Experienced in leading solution architecture for global clients across Insurance, Banking, Healthcare, Finance, and Education domains. Skilled in <strong style="color:var(--accent)">Prompt Engineering</strong> and building open-source Agentic AI systems using <strong style="color:var(--accent)">N8N and Flowise</strong>. Adept at translating complex business requirements into scalable, resilient automation frameworks that drive measurable FTE reduction, operational efficiency, and digital transformation.
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 EXPERIENCE -->
+  <section class="section reveal" id="experience">
+    <div class="section-header"><span class="section-label">02</span><h2 class="section-title">Professional Experience</h2><div class="section-line"></div></div>
+    <div class="timeline">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">App Development Lead – Associate Manager</div><div class="exp-company">Accenture Technologies</div><div class="exp-location">📍 Bangalore, India</div></div>
+          <div class="exp-date">Aug 2025 – Present</div>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Leading RPA Center of Excellence (CoE) practices and defining automation governance standards.</li>
+          <li>Architecting multi-bot, multi-tool automation solutions integrating Agentic AI with RPA workflows.</li>
+          <li>Driving digital transformation initiatives, engaging with senior stakeholders to align automation strategy with business goals.</li>
+          <li>Mentoring teams of developers and ensuring delivery quality through rigorous code review and design validation.</li>
+          <li><span class="poc-tag">POC</span> Applied Prompt Engineering techniques to design effective LLM prompts for Agentic AI workflows, improving response accuracy and automation reliability.</li>
+          <li><span class="poc-tag">POC</span> Designed and built an Agentic AI system using N8N and Flowise (open source tools) — monitors multiple Gmail accounts, reads and prioritises critical email subjects (e.g. Password Expiry / ATM or Bank Website Maintenance alerts) received from bank-registered email addresses, analyses the urgency of the email using LLM, and pushes real-time notifications to WhatsApp and Telegram.</li>
+        </ul></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Technical Lead</div><div class="exp-company">Wipro Technologies</div><div class="exp-location">📍 Bangalore, India</div></div>
+          <div class="exp-date">May 2022 – Aug 2025</div>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Served as Lead Solution Architect for automation projects at Mars Inc., Resolution Life, Hitachi Energy, FIS Global, and Gems Education.</li>
+          <li>Designed end-to-end automation architecture using A360, UiPath, and Hyper Science for invoice processing, asset management, grade uploads, and reconciliation processes.</li>
+          <li>Led feasibility assessments, prepared BRD/PDD/SDD/TDD documentation, and drove UAT sign-off with global clients.</li>
+          <li>Delivered automation solutions that removed 28+ FTEs across multiple client engagements and reduced process cycle times significantly.</li>
+          <li>Implemented Agentic AI-based data extraction and validation pipelines using OpenAI and Azure AI on the UiPath platform.</li>
+        </ul></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Senior RPA Developer</div><div class="exp-company">Finesse IT Labs Pvt. Ltd.</div><div class="exp-location">📍 Bangalore, India</div></div>
+          <div class="exp-date">Mar 2021 – May 2022</div>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Developed and deployed complex bots for Imdaad (UAE) and Panda Retail using A360, handling Salik/Fuel reporting and Oracle Cloud data entry.</li>
+          <li>Built reusable bot components for web and Windows applications (SAP, Mainframe, Oracle, Salesforce) adopted across multiple client projects.</li>
+          <li>Created JSON parsing and email notification utilities that became standard reusable assets in the team's bot library.</li>
+        </ul></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Application Developer Analyst</div><div class="exp-company">Accenture Services Pvt. Ltd. (via E Team Info Services)</div><div class="exp-location">📍 Chennai, India</div></div>
+          <div class="exp-date">Apr 2019 – Feb 2021</div>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Automated Microsoft AP processes (AP14, AP24, LATAM Reporting, Vendor Reconciliation, CRM Ticket Creation) using AA V11, handling global regions including APAC, EMEA, LATAM, and MEA.</li>
+          <li>Built bots for British Petroleum (PDF Reconciliation) and Alstom IS&amp;T (FA FIA process) using UiPath and AA 10.3 respectively.</li>
+          <li>Developed SAP-integrated bots using MetaBot technology, T-code automation (MRBR, FAGLB03, FB5N, etc.) and DMS automation for Microsoft vendor management processes.</li>
+        </ul></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div><div class="exp-role">Application Developer</div><div class="exp-company">VZURE Software Network Solutions Pvt. Ltd.</div><div class="exp-location">📍 India</div></div>
+          <div class="exp-date">Jan 2016 – 2018</div>
+        </div>
+        <div class="exp-body"><ul>
+          <li>Automated HP's Invoice Indexing process using Automation Anywhere 10.3 — bot navigates web-based SAP, selects invoices one by one, retrieves key fields, and pastes data into the SAP grid; amount mismatches flagged to an output Excel file.</li>
+          <li>Automated HP's Invoice Processing workflow — bot downloads invoices from web application, extracts key PDF fields (customer number, client number, amount, received date) and updates the output Excel file.</li>
+          <li>Built strong foundational RPA development skills on Automation Anywhere 10.3 working with SAP and web-based application environments.</li>
+        </ul></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 SKILLS -->
+  <section class="section reveal" id="skills">
+    <div class="section-header"><span class="section-label">03</span><h2 class="section-title">Technical Skills</h2><div class="section-line"></div></div>
+    <div class="skills-grid">
+      <div class="skill-row"><div class="skill-category">RPA Platforms</div><div class="skill-tags"><span class="skill-tag">Automation Anywhere V11.x</span><span class="skill-tag">A360 (Build V33-35235)</span><span class="skill-tag">UiPath (2019–2025)</span><span class="skill-tag">Power Automate Desktop</span></div></div>
+      <div class="skill-row"><div class="skill-category">AI / ML Tools</div><div class="skill-tags"><span class="skill-tag">Agentic AI (UiPath)</span><span class="skill-tag">Gen AI L1/L2/L3</span><span class="skill-tag">OpenAI</span><span class="skill-tag">Azure AI</span><span class="skill-tag">ABBYY Vantage</span><span class="skill-tag">Hyper Science</span><span class="skill-tag">Prompt Engineering</span></div></div>
+      <div class="skill-row"><div class="skill-category">Agentic AI Tools</div><div class="skill-tags"><span class="skill-tag">N8N (Workflow Automation)</span><span class="skill-tag">Flowise (Open Source LLM)</span><span class="skill-tag">Gmail Integration</span><span class="skill-tag">WhatsApp Notify</span><span class="skill-tag">Telegram Bot API</span></div></div>
+      <div class="skill-row"><div class="skill-category">Languages</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL / MS SQL Server</span><span class="skill-tag">Excel VBA Macros</span><span class="skill-tag">Linux</span></div></div>
+      <div class="skill-row"><div class="skill-category">Integrations</div><div class="skill-tags"><span class="skill-tag">SAP 740 Logon</span><span class="skill-tag">SAP T-codes</span><span class="skill-tag">Salesforce</span><span class="skill-tag">Oracle Cloud Fusion</span><span class="skill-tag">CRM</span><span class="skill-tag">Mainframe</span><span class="skill-tag">Citrix</span><span class="skill-tag">ServiceNow</span><span class="skill-tag">SAP Ariba</span></div></div>
+      <div class="skill-row"><div class="skill-category">Dev &amp; Infra</div><div class="skill-tags"><span class="skill-tag">Orchestrator / Control Room</span><span class="skill-tag">Bot Deployment (VM/Server)</span><span class="skill-tag">Amazon Workspace</span><span class="skill-tag">Microsoft 1Nav Dynamics</span></div></div>
+    </div>
+  </section>
+
+  <!-- 04 DOMAINS -->
+  <section class="section reveal" id="domains">
+    <div class="section-header"><span class="section-label">04</span><h2 class="section-title">Domain Experience</h2><div class="section-line"></div></div>
+    <div class="domain-chips">
+      <span class="domain-chip">🏦 Banking &amp; Finance</span>
+      <span class="domain-chip">🏥 Healthcare</span>
+      <span class="domain-chip">🛡️ Insurance</span>
+      <span class="domain-chip">🚚 Logistics</span>
+      <span class="domain-chip">🛒 Retail</span>
+      <span class="domain-chip">⛽ Oil &amp; Gas</span>
+      <span class="domain-chip">🎓 Education</span>
+      <span class="domain-chip">📈 Sales &amp; Marketing</span>
+    </div>
+  </section>
+
+  <!-- 05 PROJECTS -->
+  <section class="section reveal" id="projects">
+    <div class="section-header"><span class="section-label">05</span><h2 class="section-title">Key Project Highlights</h2><div class="section-line"></div></div>
+    <div class="table-wrap">
+      <table class="projects-table">
+        <thead><tr><th>Client</th><th>Process</th><th>Tool / Platform</th><th>Role &amp; Key Outcome</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Client"><span class="client-name">Mars Inc.</span></td><td data-label="Process">Relay to Helix Data Entry</td><td data-label="Tool">A360 + Hyper Science</td><td data-label="Outcome">Lead Solution Architect – Invoice validation &amp; PO posting across DACH &amp; South Africa</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Mars Inc.</span></td><td data-label="Process">RC_I2P_DACH / South Africa</td><td data-label="Tool">A360 + Hyper Science</td><td data-label="Outcome">Lead Solution Architect – Multi-region invoice reconciliation against 1Nav application</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Resolution Life</span></td><td data-label="Process">Opus / Flexi Process</td><td data-label="Tool">A360</td><td data-label="Outcome">Lead Solution Architect – Salesforce &amp; Mainframe update automation for Australian insurer</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Hitachi Energy</span></td><td data-label="Process">GL Reconciliation &amp; IDTO</td><td data-label="Tool">A360</td><td data-label="Outcome">Technical Lead – SAP 740 multi-T-code reconciliation report automation</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Gems Education</span></td><td data-label="Process">Grades Upload / TC / MOE</td><td data-label="Tool">A360</td><td data-label="Outcome">Technical Lead – Student data automation across 28 schools; 28 FTEs removed</td></tr>
+          <tr><td data-label="Client"><span class="client-name">FIS Global</span></td><td data-label="Process">Fixed Asset &amp; ADFDI Upload</td><td data-label="Tool">UiPath 2025.10</td><td data-label="Outcome">Lead Solution Architect – Oracle Cloud Fusion asset creation &amp; invoice upload</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Imdaad (UAE)</span></td><td data-label="Process">Salik &amp; Fuel Reporting</td><td data-label="Tool">A360</td><td data-label="Outcome">Senior RPA Developer – Vehicle toll &amp; fuel consumption report automation</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Panda Retail</span></td><td data-label="Process">Data Entry – Oracle Cloud</td><td data-label="Tool">A360</td><td data-label="Outcome">Senior RPA Developer – SKU data entry &amp; margin calculation automation</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Microsoft</span></td><td data-label="Process">AP14, AP24, LATAM, CRM</td><td data-label="Tool">AA V11.3.x</td><td data-label="Outcome">Application Developer Analyst – Global AP automation across APAC, EMEA, LATAM</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Microsoft</span></td><td data-label="Process">Invoice Indexing (Non-Super Value)</td><td data-label="Tool">Power Automate Desktop</td><td data-label="Outcome">Application Developer – SAP web-based invoice indexing bot; retrieves fields, validates amounts, flags mismatches as exceptions to output Excel file</td></tr>
+          <tr><td data-label="Client"><span class="client-name">British Petroleum</span></td><td data-label="Process">PDF Reconciliation</td><td data-label="Tool">UiPath 2019.10</td><td data-label="Outcome">Senior RPA Developer – PDF invoice extraction &amp; DMS integration</td></tr>
+          <tr><td data-label="Client"><span class="client-name">Alstom IS&amp;T</span></td><td data-label="Process">FA FIA Process</td><td data-label="Tool">AA 10.3</td><td data-label="Outcome">Application Developer Analyst – ServiceNow &amp; SAP material validation automation</td></tr>
+          <tr><td data-label="Client"><span class="client-name">HP</span></td><td data-label="Process">Invoice Processing</td><td data-label="Tool">AA 10.3</td><td data-label="Outcome">Application Developer – PDF invoice data extraction &amp; Excel output automation (VZURE)</td></tr>
+          <tr>
+            <td data-label="Client"><span class="client-name">Personal Project</span><span class="personal-tag">POC</span></td>
+            <td data-label="Process">Agentic AI – Email Priority &amp; Notification System</td>
+            <td data-label="Tool">N8N + Flowise + LLM</td>
+            <td data-label="Outcome">Creator – Multi-Gmail monitoring, reads &amp; prioritises bank email alerts (Password Expiry / ATM or Bank Maintenance), analyses urgency via LLM, pushes notifications to WhatsApp &amp; Telegram</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 06 RESPONSIBILITIES -->
+  <section class="section reveal" id="responsibilities">
+    <div class="section-header"><span class="section-label">06</span><h2 class="section-title">Roles &amp; Responsibilities</h2><div class="section-line"></div></div>
+    <div class="resp-group">
+      <div class="resp-group-title">Project Delivery &amp; Documentation</div>
+      <div class="resp-list">
+        <div class="resp-item"><span class="resp-num">01</span>Provide daily project status reports to reporting manager and participate in client meetings for requirement gathering.</div>
+        <div class="resp-item"><span class="resp-num">02</span>Conduct Initial &amp; Detailed Feasibility Analysis to evaluate automation potential for business processes.</div>
+        <div class="resp-item"><span class="resp-num">03</span>Prepare comprehensive project documents including BRD, PDD, SDD, TDD, Process Detail Information, and Code Review Checklists.</div>
+        <div class="resp-item"><span class="resp-num">04</span>Prepare User Manuals for automated projects and hand over completed bots to clients with proper documentation.</div>
+        <div class="resp-item"><span class="resp-num">05</span>Maintain Internal Test Case Documents and UAT Defect Tracker documents throughout the project lifecycle.</div>
+        <div class="resp-item"><span class="resp-num">06</span>Follow up on BRD Sign-Off, UAT Sign-Off, and all other process-related approvals and sign-off communications from clients.</div>
+      </div>
+    </div>
+    <div class="resp-group">
+      <div class="resp-group-title">Bot Development &amp; Automation</div>
+      <div class="resp-list">
+        <div class="resp-item"><span class="resp-num">07</span>Design and develop Meta Bots, Task Bots, and VBA Modules using Automation Anywhere V11 / A360.</div>
+        <div class="resp-item"><span class="resp-num">08</span>Create Trigger-based Events in Task Bots using A360 — including Email Triggers and File Triggers — to execute bots based on real-time user activities.</div>
+        <div class="resp-item"><span class="resp-num">09</span>Develop automation solutions using multiple RPA tools (Automation Anywhere, UiPath, Power Automate) based on project requirements.</div>
+        <div class="resp-item"><span class="resp-num">10</span>Create reusable Components and Libraries using UiPath to ensure consistency and reduce development effort across projects.</div>
+      </div>
+    </div>
+    <div class="resp-group">
+      <div class="resp-group-title">Testing, Deployment &amp; Support</div>
+      <div class="resp-list">
+        <div class="resp-item"><span class="resp-num">11</span>Execute end-to-end testing of automation processes (internally and on Client VMs) using comprehensive test case scenarios aligned to business requirements.</div>
+        <div class="resp-item"><span class="resp-num">12</span>Deploy bots to user/dynamic servers and VM machines to facilitate UAT execution by client teams.</div>
+        <div class="resp-item"><span class="resp-num">13</span>Deploy bots into Production Control Room / Orchestrator and configure scheduling for automated process execution.</div>
+        <div class="resp-item"><span class="resp-num">14</span>Perform Root Cause Analysis (RCA) for production issues, resolve bugs, and deliver fixes within SLA timelines.</div>
+      </div>
+    </div>
+    <div class="resp-group">
+      <div class="resp-group-title">Team Leadership &amp; Mentoring</div>
+      <div class="resp-list">
+        <div class="resp-item"><span class="resp-num">15</span>Provide technical guidance and identify solutions for coding challenges faced by team members.</div>
+        <div class="resp-item"><span class="resp-num">16</span>Drive FTE reduction initiatives by delivering automation solutions that replace manual, repetitive business processes.</div>
+        <div class="resp-item"><span class="resp-num">17</span>Coordinate across interdepartmental teams and maintain clear communication between business stakeholders and the development team.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CERTIFICATIONS -->
+  <section class="section reveal" id="certifications">
+    <div class="section-header"><span class="section-label">07</span><h2 class="section-title">Certifications</h2><div class="section-line"></div></div>
+    <div class="cert-group">
+      <div class="cert-group-title">Agentic AI Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-item"><span class="cert-icon">◆</span>UiPath Agentic Automation Associate Exam</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Gen AI L1 / L2 / L3 Certified</div>
+      </div>
+    </div>
+    <div class="cert-group">
+      <div class="cert-group-title">RPA &amp; Platform Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-item"><span class="cert-icon">◆</span>Automation Anywhere V11.x Master &amp; Advanced Certification</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Automation Anywhere A360 Master &amp; Advanced Certification</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>UiPath Foundation &amp; RPA Developer Diploma (Advanced)</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>UiPath Orchestrator Certification</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>UiPath Associate Agentic AI Developer Certification</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Microsoft Power Automate Desktop – RPA Developer Associate</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Python with SQL &amp; Linux Certification</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Software Testing (Selenium), Core Java &amp; Manual Testing</div>
+        <div class="cert-item"><span class="cert-icon">◆</span>Diploma in Computer Application</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 EDUCATION -->
+  <section class="section reveal" id="education">
+    <div class="section-header"><span class="section-label">08</span><h2 class="section-title">Education</h2><div class="section-line"></div></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-left"><div class="edu-degree">Bachelor of Technology – Electrical &amp; Electronics Engineering</div><div class="edu-school">J.K.K. Nattaraja College of Engineering &amp; Technology, Namakkal, Tamilnadu</div></div>
+        <div class="edu-right"><div class="edu-year">May 2015</div><div class="edu-score">65 / 100</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left"><div class="edu-degree">Higher Secondary Certificate (HSC)</div><div class="edu-school">Intermediate Board, Tamilnadu</div></div>
+        <div class="edu-right"><div class="edu-year">Apr 2011</div><div class="edu-score">67 / 100</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left"><div class="edu-degree">Secondary School Leaving Certificate (SSLC)</div><div class="edu-school">Secondary School of Education, Tamilnadu</div></div>
+        <div class="edu-right"><div class="edu-year">May 2009</div><div class="edu-score">71 / 100</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p style="font-family:'Syne',sans-serif;font-size:1.1rem;color:var(--white);font-weight:700;margin-bottom:0.5rem;">Nandhagopal Perumal</p>
+  <p>RPA Technical Architect &nbsp;·&nbsp; <a href="mailto:NandhaRPA@gmail.com">NandhaRPA@gmail.com</a> &nbsp;·&nbsp; +91 9042702455</p>
+  <p style="margin-top:0.75rem;font-size:0.75rem;">References available on request &nbsp;·&nbsp; Open to relocation / remote opportunities</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
